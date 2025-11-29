@@ -1,0 +1,103 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>无标题文档</title>
+<style type="text/css">
+body {
+    margin-left: 0px;
+    margin-top: 0px;
+    margin-right: 0px;
+    margin-bottom: 0px;
+}
+</style>
+</head>
+
+<body>
+<table width="85%" border="0" align="center">
+  <tr>
+    <td width="14"><a href="https://www.jlcity.gov.cn/"><img src="images/logo.jpg" width="300" height="161" /></td>
+    <td width="86%"><div align="center">
+      <h1><strong>我的网站</strong></h1>
+    </div></td>
+  </tr>
+</table>
+<table width="85%" height="463" border="0" align="center">
+  <tr>
+    <td width="20%" height="56"><div align="center"><a href="index.html">首页</a></div></td>
+    <td width="20%"><div align="center"><a href="jianjie.html">简介</a></div></td>
+    <td width="20%"><div align="center"><a href="tupian.html">相册</a></div></td>
+    <td width="20%"><div align="center"><a href="shipin.html">视频</a><a href="video.htm"></a></div></td>
+    <td width="20%"><div align="center"><a href="jianyi.html">建议箱</a><a href="jianyi.htm"></a></div></td>
+  </tr>
+  <tr>
+    <td height="827" colspan="5">
+    <div class="carousel" style="width:100%; height:100%; overflow:hidden; position:relative;">
+        <img src="images/banner1.jpg" class="active" style="width:100%; height:100%; display:block; object-fit:cover;">
+        <img src="images/banner2.jpg" style="width:100%; height:100%; display:none; object-fit:cover;">
+        <img src="images/banner3.jpg"  style="width:100%; height:100%; display:none; object-fit:cover;">
+        <button class="carousel-btn prev-btn" style="position:absolute; top:50%; left:15px; transform:translateY(-50%); background:rgba(0,0,0,0.6); color:white; border:none; width:40px; height:40px; border-radius:50%; cursor:pointer; font-size:18px; z-index:10; transition:background 0.3s;">←</button>
+        <button class="carousel-btn next-btn" style="position:absolute; top:50%; right:15px; transform:translateY(-50%); background:rgba(0,0,0,0.6); color:white; border:none; width:40px; height:40px; border-radius:50%; cursor:pointer; font-size:18px; z-index:10; transition:background 0.3s;">→</button>
+        <div class="carousel-dots" style="position:absolute; bottom:15px; left:50%; transform:translateX(-50%); z-index:10;">
+            <span class="active" data-index="0" style="display:inline-block; width:10px; height:10px; border-radius:50%; background:rgba(255,255,255,0.5); margin:0 6px; cursor:pointer; transition:background 0.3s;"></span>
+            <span data-index="1" style="display:inline-block; width:10px; height:10px; border-radius:50%; background:rgba(255,255,255,0.5); margin:0 6px; cursor:pointer; transition:background 0.3s;"></span>
+            <span data-index="2" style="display:inline-block; width:10px; height:10px; border-radius:50%; background:rgba(255,255,255,0.5); margin:0 6px; cursor:pointer; transition:background 0.3s;"></span>
+        </div>
+        <script type="text/javascript">
+            var imgs = document.querySelectorAll('.carousel img');
+            var prevBtn = document.querySelector('.prev-btn');
+            var nextBtn = document.querySelector('.next-btn');
+            var dots = document.querySelectorAll('.carousel-dots span');
+            var currentIndex = 0;
+            var autoPlayTimer;
+            imgs[0].style.display = 'block';
+            
+            function showImg(index) {
+                for(var i=0; i<imgs.length; i++) {
+                    imgs[i].style.display = 'none';
+                    dots[i].style.background = 'rgba(255,255,255,0.5)';
+                }
+                imgs[index].style.display = 'block';
+                dots[index].style.background = 'white';
+                currentIndex = index;
+            }
+            
+            function autoPlay() {
+                autoPlayTimer = setInterval(function() {
+                    currentIndex = (currentIndex + 1) % imgs.length;
+                    showImg(currentIndex);
+                }, 3000);
+            }
+            
+            prevBtn.onclick = function() {
+                currentIndex = (currentIndex - 1 + imgs.length) % imgs.length;
+                showImg(currentIndex);
+                clearInterval(autoPlayTimer);
+                autoPlay();
+            };
+            
+            nextBtn.onclick = function() {
+                currentIndex = (currentIndex + 1) % imgs.length;
+                showImg(currentIndex);
+                clearInterval(autoPlayTimer);
+                autoPlay();
+            };
+            
+            for(var i=0; i<dots.length; i++) {
+                dots[i].onclick = function() {
+                    var index = parseInt(this.getAttribute('data-index'));
+                    showImg(index);
+                    clearInterval(autoPlayTimer);
+                    autoPlay();
+                };
+            }
+            
+            autoPlay();
+        </script>
+    </div>
+</td>
+  </tr>
+</table>
+</body>
+</html>
+

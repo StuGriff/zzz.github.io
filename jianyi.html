@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style type="text/css">
+        body {
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            /* 移除transform，避免背景跟随偏移 */
+        }
+
+        .bg-image {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            object-fit: cover; /* 保持占满页面且比例不变 */
+            object-position: center; /* 位置不变 */
+            z-index: -1;
+        }
+
+        .continue-btn {
+            padding: 10px 30px;
+            background-color: #d81b60;
+            color: white;
+            border: 1px solid white;
+            text-decoration: none;
+            font-size: 16px;
+            opacity: 0;
+            animation: fadeIn 1s forwards;
+            animation-delay: 0.5s;
+            margin-top: 30vh; /* 按钮向下偏移，不影响背景 */
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <img src="images/jianyi.jpg" class="bg-image" alt="背景图">
+    <a href="jianyi1.html" class="continue-btn">继续</a >
+</body>
+</html>
